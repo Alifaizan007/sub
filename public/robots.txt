@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# Presentation prototype: enable indexing only after content, contact details,
+# image permissions and production forms have received office approval.
