@@ -1,0 +1,368 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Maheshtala Connect — "Bengal Renaissance × Contemporary Civic Identity"
+ * All colour, type, texture and motion values live here as tokens.
+ */
+
+:root {
+  --radius: 0.25rem;
+
+  /* Heritage + civic palette */
+  --ivory: oklch(0.9527 0.0168 88);
+  --ivory-warm: oklch(0.956 0.0156 86.43);
+  --parchment: oklch(0.8811 0.0357 81.26);
+  --blue-wash: oklch(0.9306 0.0204 243.43);
+  --civic-blue: oklch(0.2879 0.1745 264.15);
+  --indigo: oklch(0.2925 0.086 260.25);
+  --indigo-deep: oklch(0.2135 0.072 260.25);
+  --grass: oklch(0.619 0.1388 157.03);
+  --grass-deep: oklch(0.4236 0.0818 167.61);
+  --terracotta: oklch(0.5294 0.1278 36.62);
+  --brass: oklch(0.6641 0.0831 77.4);
+  --saffron: oklch(0.7214 0.1797 49.33);
+  --charcoal: oklch(0.2093 0.0101 125.05);
+
+  /* Semantic surface + text */
+  --background: oklch(1 0 0);
+  --foreground: var(--charcoal);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--charcoal);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--civic-blue);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--ivory);
+  --secondary-foreground: var(--indigo);
+  --muted: oklch(0.968 0.006 90);
+  --muted-foreground: oklch(0.468 0.018 260);
+  --accent: var(--blue-wash);
+  --accent-foreground: var(--indigo);
+  --destructive: oklch(0.5294 0.1278 36.62);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.885 0.012 250);
+  --input: oklch(0.885 0.012 250);
+  --ring: var(--civic-blue);
+
+  --chart-1: var(--civic-blue);
+  --chart-2: var(--grass);
+  --chart-3: var(--indigo);
+  --chart-4: var(--brass);
+  --chart-5: var(--terracotta);
+
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--charcoal);
+  --sidebar-primary: var(--civic-blue);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--blue-wash);
+  --sidebar-accent-foreground: var(--indigo);
+  --sidebar-border: oklch(0.885 0.012 250);
+  --sidebar-ring: var(--civic-blue);
+
+  /* Typography */
+  --font-bn-display: "Tiro Bangla", "Noto Serif Bengali", serif;
+  --font-bn-ui: "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Tiro Bangla", serif;
+  --font-ui: "Manrope", system-ui, sans-serif;
+
+  /* Ink rules, letterpress + motion */
+  --rule-ink: 1px solid color-mix(in oklab, var(--indigo) 22%, transparent);
+  --rule-ink-strong: 1px solid color-mix(in oklab, var(--indigo) 45%, transparent);
+  --shadow-press: 0 1px 0 color-mix(in oklab, var(--indigo) 12%, transparent);
+  --shadow-lift: 0 6px 22px -14px color-mix(in oklab, var(--indigo) 60%, transparent);
+  --dur-quick: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --background: var(--indigo-deep);
+  --foreground: oklch(0.96 0.008 90);
+  --card: oklch(0.25 0.06 260);
+  --card-foreground: oklch(0.96 0.008 90);
+  --popover: oklch(0.25 0.06 260);
+  --popover-foreground: oklch(0.96 0.008 90);
+  --primary: oklch(0.78 0.09 245);
+  --primary-foreground: var(--indigo-deep);
+  --secondary: oklch(0.3 0.05 260);
+  --secondary-foreground: oklch(0.96 0.008 90);
+  --muted: oklch(0.3 0.045 260);
+  --muted-foreground: oklch(0.78 0.03 250);
+  --accent: oklch(0.32 0.05 260);
+  --accent-foreground: oklch(0.96 0.008 90);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.78 0.09 245);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-ivory: var(--ivory);
+  --color-ivory-warm: var(--ivory-warm);
+  --color-parchment: var(--parchment);
+  --color-blue-wash: var(--blue-wash);
+  --color-civic: var(--civic-blue);
+  --color-indigo-ink: var(--indigo);
+  --color-indigo-deep: var(--indigo-deep);
+  --color-grass: var(--grass);
+  --color-grass-deep: var(--grass-deep);
+  --color-terracotta: var(--terracotta);
+  --color-brass: var(--brass);
+  --color-saffron: var(--saffron);
+  --color-charcoal: var(--charcoal);
+
+  --font-bengali: var(--font-bn-display);
+  --font-bengali-ui: var(--font-bn-ui);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-ui);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--civic-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--civic-blue) 18%, transparent);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ---------- Utilities: paper, ink, editorial ---------- */
+
+@utility paper {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--indigo) 5%, transparent) 0.5px, transparent 0.5px),
+    radial-gradient(color-mix(in oklab, var(--terracotta) 4%, transparent) 0.5px, transparent 0.5px);
+  background-size:
+    3px 3px,
+    7px 7px;
+  background-position:
+    0 0,
+    2px 3px;
+}
+
+@utility paper-white {
+  background-color: var(--background);
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--indigo) 3%, transparent) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 4px 4px;
+}
+
+@utility wash {
+  background-color: var(--blue-wash);
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--indigo) 5%, transparent) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 3px 3px;
+}
+
+/* Kantha stitch rule */
+@utility stitch-y {
+  border-left: 1px dashed color-mix(in oklab, var(--indigo) 30%, transparent);
+}
+
+@utility ink-rule {
+  border-top: var(--rule-ink);
+}
+
+@utility ink-rule-strong {
+  border-top: var(--rule-ink-strong);
+}
+
+/* Editorial clipping card */
+@utility clipping {
+  background: var(--card);
+  border: var(--rule-ink);
+  box-shadow: var(--shadow-press);
+  transition:
+    transform var(--dur-quick) var(--ease-ink),
+    box-shadow var(--dur-quick) var(--ease-ink);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+/* Newspaper section number */
+@utility section-number {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--indigo) 70%, transparent);
+}
+
+@utility archive-caption {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility vertical-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.22em;
+}
+
+@utility bn-display {
+  font-family: var(--font-bn-display);
+  line-height: 1.35;
+}
+
+@utility bn-ui {
+  font-family: var(--font-bn-ui);
+}
+
+@utility en-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+/* Hand-drawn underline for links */
+@utility ink-link {
+  background-image: linear-gradient(to right, currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-base) var(--ease-ink);
+  &:hover {
+    background-size: 100% 1px;
+  }
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Ink-spread button sheen */
+@utility ink-spread {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: color-mix(in oklab, var(--grass) 88%, black);
+    transition: transform var(--dur-base) var(--ease-ink);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Bengali arch mask for imagery */
+@utility arch {
+  border-radius: 50% 50% 4px 4px / 32% 32% 4px 4px;
+  overflow: hidden;
+}
+
+@utility marquee-track {
+  animation: marquee 42s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility draw-stroke {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: draw 2.6s var(--ease-ink) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
